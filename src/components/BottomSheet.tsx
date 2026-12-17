@@ -44,7 +44,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({ open, onClose, title, 
                 onClose();
               }
             }}
-            className="relative z-10 w-full max-w-[430px] rounded-t-[28px] bg-white px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl dark:bg-[#141416] dark:ring-1 dark:ring-white/10 sm:rounded-[28px]"
+            className="relative z-10 max-h-[85dvh] w-full max-w-[430px] overflow-y-auto no-scrollbar rounded-t-[28px] bg-white px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl dark:bg-[#141416] dark:ring-1 dark:ring-white/10 sm:rounded-[28px]"
           >
             <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-[#E5E7EB] dark:bg-white/20" />
             <div className="mb-4 flex items-center justify-between">

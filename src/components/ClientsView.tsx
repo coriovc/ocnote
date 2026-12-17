@@ -231,7 +231,6 @@ export const ClientsView: React.FC = () => {
               <input
                 type="text"
                 required
-                autoFocus
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
                 placeholder="Ej. Laura Méndez"
@@ -347,7 +346,6 @@ export const ClientsView: React.FC = () => {
               <input
                 type="text"
                 required
-                autoFocus
                 value={editName}
                 onChange={(e) => setEditName(e.target.value)}
                 placeholder="Nombre del cliente"

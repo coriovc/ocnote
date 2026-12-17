@@ -316,7 +316,6 @@ export const TimelineView: React.FC = () => {
             <input
               type="text"
               required
-              autoFocus
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Ej. Reunión con Eber"

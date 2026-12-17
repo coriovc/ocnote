@@ -257,7 +257,6 @@ export const ClientCard: React.FC<ClientCardProps> = ({
                       <input
                         type="text"
                         required
-                        autoFocus
                         value={jobDesc}
                         onChange={(e) => setJobDesc(e.target.value)}
                         placeholder="Concepto o trabajo"
