@@ -12,6 +12,17 @@ const FILTERS: { id: TimelineFilter; label: string }[] = [
   { id: 'archived', label: 'Archivados' },
 ];
 
+const formatTime24To12 = (value: string): string | undefined => {
+  if (!value) return undefined;
+  const [hStr, mStr] = value.split(':');
+  const h = Number.parseInt(hStr ?? '', 10);
+  const m = Number.parseInt(mStr ?? '', 10);
+  if (!Number.isFinite(h) || !Number.isFinite(m)) return undefined;
+  const period = h >= 12 ? 'PM' : 'AM';
+  const hour12 = h % 12 === 0 ? 12 : h % 12;
+  return `${hour12}:${String(m).padStart(2, '0')} ${period}`;
+};
+
 export const TimelineView: React.FC = () => {
   const { state, addReminder, toggleReminder, archiveReminder, restoreReminder, deleteReminder } =
     useFlow();
@@ -81,7 +92,7 @@ export const TimelineView: React.FC = () => {
     if (!title.trim()) return;
     addReminder({
       title: title.trim(),
-      time: time.trim() || undefined,
+      time: formatTime24To12(time),
       description: description.trim() || undefined,
       priority: isUrgent ? 'Urgente' : undefined,
       isToday,
@@ -290,11 +301,10 @@ export const TimelineView: React.FC = () => {
                 Hora (opcional)
               </label>
               <input
-                type="text"
+                type="time"
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
-                placeholder="Ej. 11:00 AM"
-                className="w-full rounded-[16px] bg-[#F4F4F6] px-4 py-3 text-sm font-semibold text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+                className="h-[44px] w-full rounded-[16px] bg-[#F4F4F6] px-4 text-sm font-semibold text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
               />
             </div>
 
