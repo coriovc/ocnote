@@ -1,11 +1,11 @@
-const CACHE_NAME = 'flow-pwa-v1';
+const CACHE_NAME = 'ocnote-pwa-v1';
 const CORE_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.webmanifest',
-  '/icons/icon.svg',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png'
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icons/icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -39,12 +39,12 @@ self.addEventListener('fetch', (event) => {
   // Navigation requests: network first with cache fallback to index.html
   if (event.request.mode === 'navigate') {
     event.respondWith(
-      caches.match('/index.html').then((cached) => {
+      caches.match('./index.html').then((cached) => {
         const fetchPromise = fetch(event.request)
           .then((response) => {
             if (response && response.status === 200) {
               const copy = response.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', copy));
+              caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
             }
             return response;
           })
