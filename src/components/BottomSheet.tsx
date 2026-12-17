@@ -35,15 +35,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({ open, onClose, title, 
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
-            transition={{ type: 'spring', stiffness: 480, damping: 38, mass: 0.8 }}
-            drag="y"
-            dragConstraints={{ top: 0, bottom: 0 }}
-            dragElastic={{ top: 0, bottom: 0.45 }}
-            onDragEnd={(_, info) => {
-              if (info.offset.y > 100 || info.velocity.y > 500) {
-                onClose();
-              }
-            }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 max-h-[85dvh] w-full max-w-[430px] overflow-y-auto no-scrollbar rounded-t-[28px] bg-white px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl dark:bg-[#141416] dark:ring-1 dark:ring-white/10 sm:rounded-[28px]"
           >
             <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-[#E5E7EB] dark:bg-white/20" />

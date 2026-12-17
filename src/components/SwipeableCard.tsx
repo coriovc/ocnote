@@ -56,11 +56,9 @@ export const SwipeableCard: React.FC<SwipeableCardProps> = ({
   return (
     <motion.div
       ref={containerRef}
-      layout="position"
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={false}
       exit={{ opacity: 0, height: 0, marginBottom: 0, overflow: 'hidden' }}
-      transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
       className="relative overflow-hidden rounded-[24px]"
     >
       {/* Background revealed on left swipe */}
@@ -81,13 +79,12 @@ export const SwipeableCard: React.FC<SwipeableCardProps> = ({
 
       {/* Foreground Card */}
       <motion.div
-        style={{ x: isArchivedView ? 0 : x }}
+        style={{ x: isArchivedView ? 0 : x, touchAction: 'pan-y' }}
         drag={isArchivedView || isExiting ? false : 'x'}
         dragDirectionLock
         dragConstraints={{ left: -280, right: 0 }}
         dragElastic={{ left: 0.35, right: 0.04 }}
         onDragEnd={handleDragEnd}
-        whileTap={isArchivedView ? undefined : { scale: 0.985 }}
         className={`relative z-10 flex select-none items-start gap-3.5 rounded-[24px] border p-4 transition-colors ${
           reminder.completed
             ? 'border-transparent bg-[#F4F4F6] dark:bg-[#141416]'

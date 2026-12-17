@@ -109,11 +109,14 @@ export const FlowProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (metaTheme) {
       metaTheme.setAttribute('content', isDark ? '#0A0A0A' : '#FFFFFF');
     }
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // Ignore storage quota errors
-    }
+    const timer = window.setTimeout(() => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateRef.current));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }, 150);
+    return () => window.clearTimeout(timer);
   }, [state]);
 
   useEffect(() => {

@@ -34,44 +34,27 @@ const FlowShell: React.FC = () => {
         ) : (
           <>
             <main className="relative flex-1 overflow-hidden">
-              <AnimatePresence mode="sync" initial={false}>
-                {activeTab === 'timeline' && (
-                  <motion.div
-                    key="timeline"
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0 h-full"
-                  >
-                    <TimelineView />
-                  </motion.div>
-                )}
-                {activeTab === 'clients' && (
-                  <motion.div
-                    key="clients"
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0 h-full overflow-y-auto no-scrollbar"
-                  >
-                    <ClientsView />
-                  </motion.div>
-                )}
-                {activeTab === 'settings' && (
-                  <motion.div
-                    key="settings"
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0 h-full overflow-y-auto no-scrollbar"
-                  >
-                    <SettingsView onLock={() => setUnlocked(false)} />
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <div
+                className={
+                  activeTab === 'timeline' ? 'h-full' : 'hidden'
+                }
+              >
+                <TimelineView />
+              </div>
+              <div
+                className={
+                  activeTab === 'clients' ? 'h-full overflow-y-auto no-scrollbar' : 'hidden'
+                }
+              >
+                <ClientsView />
+              </div>
+              <div
+                className={
+                  activeTab === 'settings' ? 'h-full overflow-y-auto no-scrollbar' : 'hidden'
+                }
+              >
+                <SettingsView onLock={() => setUnlocked(false)} />
+              </div>
             </main>
 
             {/* Top Added Note Toast */}
