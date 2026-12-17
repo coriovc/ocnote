@@ -35,6 +35,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.includes('/api/')) return;
 
   // Navigation requests: network first with cache fallback to index.html
   if (event.request.mode === 'navigate') {

@@ -1,6 +1,18 @@
 import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Camera, Delete, Download, KeyRound, Lock, RotateCcw, Trash2, Upload, X } from 'lucide-react';
+import {
+  Camera,
+  Cloud,
+  Delete,
+  Download,
+  KeyRound,
+  Lock,
+  RefreshCw,
+  RotateCcw,
+  Trash2,
+  Upload,
+  X,
+} from 'lucide-react';
 import { useFlow } from '../context/FlowContext';
 import type { FlowState } from '../types/flow';
 import { resizeImageToDataUrl } from '../utils/image';
@@ -14,13 +26,24 @@ interface SettingsViewProps {
 }
 
 export const SettingsView: React.FC<SettingsViewProps> = ({ onLock }) => {
-  const { state, updateProfile, loadSampleData, clearAllData, importState } = useFlow();
+  const {
+    state,
+    syncKey,
+    syncStatus,
+    setSyncKey,
+    syncNow,
+    updateProfile,
+    loadSampleData,
+    clearAllData,
+    importState,
+  } = useFlow();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const avatarInputRef = useRef<HTMLInputElement>(null);
   const [feedback, setFeedback] = useState<{ text: string; isError?: boolean } | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const [isPinSheetOpen, setIsPinSheetOpen] = useState(false);
   const [newPin, setNewPin] = useState('');
+  const [syncKeyDraft, setSyncKeyDraft] = useState(syncKey);
 
   const showFeedback = (text: string, isError = false) => {
     setFeedback({ text, isError });
@@ -288,6 +311,84 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onLock }) => {
             Bloquear ahora
           </motion.button>
         </div>
+      </section>
+
+      {/* Cloud Sync (SQLite on Spaceship) */}
+      <section className="mt-4 rounded-[24px] border border-black/[0.07] bg-white p-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F4F4F6] text-[#0A0A0A]">
+              <Cloud className="h-4 w-4" />
+            </div>
+            <div>
+              <h2 className="text-sm font-extrabold text-[#0A0A0A]">Base de datos en la nube</h2>
+              <p className="text-xs text-[#6B7280]">
+                {syncStatus === 'synced'
+                  ? 'Sincronizado en tiempo real'
+                  : syncStatus === 'syncing'
+                    ? 'Sincronizando...'
+                    : syncStatus === 'offline'
+                      ? 'Sin conexión (modo offline)'
+                      : 'Solo local (error de conexión)'}
+              </p>
+            </div>
+          </div>
+
+          <span
+            className={`h-2.5 w-2.5 rounded-full ${
+              syncStatus === 'synced'
+                ? 'bg-emerald-500'
+                : syncStatus === 'syncing'
+                  ? 'bg-[#CCFF00]'
+                  : syncStatus === 'offline'
+                    ? 'bg-[#9CA3AF]'
+                    : 'bg-rose-500'
+            }`}
+          />
+        </div>
+
+        <div className="mt-3 flex flex-col gap-2">
+          <label className="text-[11px] font-bold text-[#6B7280]">
+            Clave de sincronización (usa la misma en otros dispositivos)
+          </label>
+          <div className="flex gap-2">
+            <input
+              type="text"
+              value={syncKeyDraft}
+              onChange={(e) => setSyncKeyDraft(e.target.value.replace(/[^a-zA-Z0-9_-]/g, ''))}
+              placeholder="Ej. victor-main"
+              className="min-w-0 flex-1 rounded-[16px] bg-[#F4F4F6] px-3.5 py-2 text-xs font-bold text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+            />
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.96 }}
+              onClick={() => {
+                if (syncKeyDraft.trim().length < 3) {
+                  showFeedback('La clave debe tener al menos 3 caracteres.', true);
+                  return;
+                }
+                setSyncKey(syncKeyDraft.trim());
+                showFeedback('Clave aplicada. Sincronizando datos...');
+              }}
+              className="rounded-full bg-[#0A0A0A] px-3.5 py-2 text-xs font-extrabold text-white"
+            >
+              Conectar
+            </motion.button>
+          </div>
+        </div>
+
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.97 }}
+          onClick={() => {
+            void syncNow();
+            showFeedback('Sincronización ejecutada.');
+          }}
+          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#F4F4F6] py-2 text-xs font-extrabold text-[#0A0A0A]"
+        >
+          <RefreshCw className={`h-3.5 w-3.5 ${syncStatus === 'syncing' ? 'animate-spin' : ''}`} />
+          Sincronizar ahora
+        </motion.button>
       </section>
 
       {/* Backup JSON */}

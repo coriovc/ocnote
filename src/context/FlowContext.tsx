@@ -1,8 +1,11 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import type { Client, FlowState, Reminder, UserProfile } from '../types/flow';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import type { Client, FlowState, Reminder, SyncStatus, UserProfile } from '../types/flow';
 import { createSampleState } from '../data/sampleData';
 
 const STORAGE_KEY = 'flow_app_state_v1';
+const SYNC_KEY_STORAGE = 'ocnote_sync_key_v1';
+const DEFAULT_SYNC_KEY = 'victor-main';
+const API_ENDPOINT = './api/sync.php';
 
 export const getClientPending = (client: Client): number => {
   const totalJobs = client.jobs.reduce((sum, job) => sum + job.amount, 0);
@@ -20,6 +23,11 @@ export const formatMoney = (amount: number, currency: string): string => {
 interface FlowContextValue {
   state: FlowState;
   totalPending: number;
+  syncKey: string;
+  syncStatus: SyncStatus;
+  lastSyncedAt: number | null;
+  setSyncKey: (key: string) => void;
+  syncNow: () => Promise<void>;
   addReminder: (input: Omit<Reminder, 'id' | 'createdAt' | 'completed' | 'archived'>) => void;
   toggleReminder: (id: string) => void;
   archiveReminder: (id: string) => void;
@@ -44,20 +52,22 @@ interface FlowContextValue {
 
 const FlowContext = createContext<FlowContextValue | null>(null);
 
+const normalizeState = (parsed: FlowState): FlowState => ({
+  ...parsed,
+  profile: {
+    ...parsed.profile,
+    pin: parsed.profile.pin ?? '1234',
+    pinEnabled: parsed.profile.pinEnabled ?? true,
+  },
+});
+
 const loadInitialState = (): FlowState => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as FlowState;
       if (parsed && parsed.profile && Array.isArray(parsed.reminders) && Array.isArray(parsed.clients)) {
-        return {
-          ...parsed,
-          profile: {
-            ...parsed.profile,
-            pin: parsed.profile.pin ?? '1234',
-            pinEnabled: parsed.profile.pinEnabled ?? true,
-          },
-        };
+        return normalizeState(parsed);
       }
     }
   } catch {
@@ -66,19 +76,168 @@ const loadInitialState = (): FlowState => {
   return createSampleState();
 };
 
+const loadInitialSyncKey = (): string => {
+  try {
+    const saved = localStorage.getItem(SYNC_KEY_STORAGE);
+    if (saved && saved.trim().length >= 3) return saved.trim();
+  } catch {
+    // Ignore storage error
+  }
+  return DEFAULT_SYNC_KEY;
+};
+
 const makeId = (prefix: string): string =>
   `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 
 export const FlowProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, setState] = useState<FlowState>(loadInitialState);
+  const [syncKey, setSyncKeyState] = useState<string>(loadInitialSyncKey);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>(() =>
+    typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'syncing'
+  );
+  const [lastSyncedAt, setLastSyncedAt] = useState<number | null>(null);
+
+  const stateRef = useRef<FlowState>(state);
+  const syncKeyRef = useRef<string>(syncKey);
+  const pushTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    stateRef.current = state;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
       // Ignore storage quota errors
     }
   }, [state]);
+
+  useEffect(() => {
+    syncKeyRef.current = syncKey;
+    try {
+      localStorage.setItem(SYNC_KEY_STORAGE, syncKey);
+    } catch {
+      // Ignore storage error
+    }
+  }, [syncKey]);
+
+  const pushStateToServer = useCallback(async (targetState: FlowState, key: string) => {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      setSyncStatus('offline');
+      return;
+    }
+    setSyncStatus('syncing');
+    try {
+      const updatedAt = targetState.updatedAt ?? Date.now();
+      const res = await fetch(`${API_ENDPOINT}?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ state: { ...targetState, updatedAt }, updatedAt }),
+      });
+      if (!res.ok) throw new Error('sync-post-failed');
+      setSyncStatus('synced');
+      setLastSyncedAt(Date.now());
+    } catch {
+      setSyncStatus(typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'error');
+    }
+  }, []);
+
+  const syncWithServer = useCallback(
+    async (keyOverride?: string) => {
+      const activeKey = keyOverride ?? syncKeyRef.current;
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        setSyncStatus('offline');
+        return;
+      }
+      setSyncStatus('syncing');
+      try {
+        const res = await fetch(`${API_ENDPOINT}?key=${encodeURIComponent(activeKey)}`, {
+          cache: 'no-store',
+        });
+        if (!res.ok) throw new Error('sync-get-failed');
+        const data = (await res.json()) as {
+          ok: boolean;
+          exists: boolean;
+          updatedAt?: number;
+          state?: FlowState;
+        };
+
+        const localUpdatedAt = stateRef.current.updatedAt ?? 0;
+
+        if (data.exists && data.state && (data.updatedAt ?? 0) > localUpdatedAt) {
+          const merged = normalizeState({ ...data.state, updatedAt: data.updatedAt });
+          setState(merged);
+          setSyncStatus('synced');
+          setLastSyncedAt(Date.now());
+        } else {
+          const stamped: FlowState = {
+            ...stateRef.current,
+            updatedAt: localUpdatedAt || Date.now(),
+          };
+          if (!localUpdatedAt) {
+            setState(stamped);
+          }
+          await pushStateToServer(stamped, activeKey);
+        }
+      } catch {
+        setSyncStatus(typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'error');
+      }
+    },
+    [pushStateToServer]
+  );
+
+  useEffect(() => {
+    void syncWithServer();
+
+    const handleOnline = () => void syncWithServer();
+    const handleOffline = () => setSyncStatus('offline');
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void syncWithServer();
+      }
+    };
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      if (pushTimerRef.current) window.clearTimeout(pushTimerRef.current);
+    };
+  }, [syncWithServer]);
+
+  const commitState = useCallback(
+    (updater: (prev: FlowState) => FlowState) => {
+      setState((prev) => {
+        const next: FlowState = {
+          ...updater(prev),
+          updatedAt: Date.now(),
+        };
+        if (pushTimerRef.current) window.clearTimeout(pushTimerRef.current);
+        pushTimerRef.current = window.setTimeout(() => {
+          void pushStateToServer(next, syncKeyRef.current);
+        }, 600);
+        return next;
+      });
+    },
+    [pushStateToServer]
+  );
+
+  const setSyncKey = (rawKey: string) => {
+    const cleaned = rawKey.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+    if (cleaned.length < 3) return;
+    setSyncKeyState(cleaned);
+    // Reset local timestamp so server data for the new key takes precedence if it exists
+    setState((prev) => ({ ...prev, updatedAt: 0 }));
+    window.setTimeout(() => {
+      void syncWithServer(cleaned);
+    }, 50);
+  };
+
+  const syncNow = async () => {
+    await syncWithServer();
+  };
 
   const totalPending = state.clients.reduce((sum, client) => sum + getClientPending(client), 0);
 
@@ -90,35 +249,35 @@ export const FlowProvider: React.FC<{ children: React.ReactNode }> = ({ children
       archived: false,
       createdAt: new Date().toISOString(),
     };
-    setState((prev) => ({
+    commitState((prev) => ({
       ...prev,
       reminders: [next, ...prev.reminders],
     }));
   };
 
   const toggleReminder = (id: string) => {
-    setState((prev) => ({
+    commitState((prev) => ({
       ...prev,
       reminders: prev.reminders.map((r) => (r.id === id ? { ...r, completed: !r.completed } : r)),
     }));
   };
 
   const archiveReminder = (id: string) => {
-    setState((prev) => ({
+    commitState((prev) => ({
       ...prev,
       reminders: prev.reminders.map((r) => (r.id === id ? { ...r, archived: true } : r)),
     }));
   };
 
   const restoreReminder = (id: string) => {
-    setState((prev) => ({
+    commitState((prev) => ({
       ...prev,
       reminders: prev.reminders.map((r) => (r.id === id ? { ...r, archived: false } : r)),
     }));
   };
 
   const deleteReminder = (id: string) => {
-    setState((prev) => ({
+    commitState((prev) => ({
       ...prev,
       reminders: prev.reminders.filter((r) => r.id !== id),
     }));
@@ -149,14 +308,14 @@ export const FlowProvider: React.FC<{ children: React.ReactNode }> = ({ children
           : [],
       payments: [],
     };
-    setState((prev) => ({
+    commitState((prev) => ({
       ...prev,
       clients: [newClient, ...prev.clients],
     }));
   };
 
   const updateClient = (clientId: string, updates: { name?: string; avatar?: string }) => {
-    setState((prev) => ({
+    commitState((prev) => ({
       ...prev,
       clients: prev.clients.map((c) => {
         if (c.id !== clientId) return c;
@@ -172,7 +331,7 @@ export const FlowProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const deleteClient = (clientId: string) => {
-    setState((prev) => ({
+    commitState((prev) => ({
       ...prev,
       clients: prev.clients.filter((c) => c.id !== clientId),
     }));
@@ -181,7 +340,7 @@ export const FlowProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const addJobToClient = (clientId: string, description: string, amount: number) => {
     if (!description.trim() || amount <= 0) return;
     const now = new Date().toISOString();
-    setState((prev) => ({
+    commitState((prev) => ({
       ...prev,
       clients: prev.clients.map((c) =>
         c.id === clientId
@@ -206,7 +365,7 @@ export const FlowProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const registerPayment = (clientId: string, amount: number) => {
     if (amount <= 0) return;
     const now = new Date().toISOString();
-    setState((prev) => ({
+    commitState((prev) => ({
       ...prev,
       clients: prev.clients.map((c) => {
         if (c.id !== clientId) return c;
@@ -232,7 +391,7 @@ export const FlowProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const collectFullDebt = (clientId: string) => {
     const now = new Date().toISOString();
-    setState((prev) => ({
+    commitState((prev) => ({
       ...prev,
       clients: prev.clients.map((c) => {
         if (c.id !== clientId) return c;
@@ -256,14 +415,14 @@ export const FlowProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const updateProfile = (profile: Partial<UserProfile>) => {
-    setState((prev) => ({
+    commitState((prev) => ({
       ...prev,
       profile: { ...prev.profile, ...profile },
     }));
   };
 
   const loadSampleData = () => {
-    setState((prev) => {
+    commitState((prev) => {
       const sample = createSampleState();
       return {
         ...sample,
@@ -273,7 +432,7 @@ export const FlowProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const clearAllData = () => {
-    setState((prev) => ({
+    commitState((prev) => ({
       profile: prev.profile,
       reminders: [],
       clients: [],
@@ -281,7 +440,7 @@ export const FlowProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const importState = (nextState: FlowState) => {
-    setState(nextState);
+    commitState(() => normalizeState(nextState));
   };
 
   return (
@@ -289,6 +448,11 @@ export const FlowProvider: React.FC<{ children: React.ReactNode }> = ({ children
       value={{
         state,
         totalPending,
+        syncKey,
+        syncStatus,
+        lastSyncedAt,
+        setSyncKey,
+        syncNow,
         addReminder,
         toggleReminder,
         archiveReminder,

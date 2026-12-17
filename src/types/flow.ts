@@ -46,8 +46,11 @@ export interface UserProfile {
   pinEnabled?: boolean;
 }
 
+export type SyncStatus = 'synced' | 'syncing' | 'offline' | 'error';
+
 export interface FlowState {
   profile: UserProfile;
   reminders: Reminder[];
   clients: Client[];
+  updatedAt?: number;
 }
