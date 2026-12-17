@@ -130,12 +130,12 @@ export const TimelineView: React.FC = () => {
       <div className="h-full overflow-y-auto no-scrollbar px-5 pt-2 pb-28">
       {/* Header */}
       <header className="flex items-start justify-between gap-4 pt-2">
-        <h1 className="text-[36px] font-semibold leading-[1.04] tracking-[-0.04em] text-[#0A0A0A]">
+        <h1 className="text-[36px] font-semibold leading-[1.04] tracking-[-0.04em] text-[#0A0A0A] dark:text-white">
           <span className="block">{greetingLine1}</span>
           <span className="block">{greetingLine2}</span>
           <span className="block font-bold">{userName}</span>
         </h1>
-        <div className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#CCFF00] text-sm font-extrabold text-[#0A0A0A] ring-2 ring-[#0A0A0A]/5">
+        <div className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#CCFF00] text-sm font-extrabold text-[#0A0A0A] ring-2 ring-[#0A0A0A]/5 dark:ring-white/10">
           {state.profile.avatar ? (
             <img
               src={state.profile.avatar}
@@ -150,14 +150,14 @@ export const TimelineView: React.FC = () => {
 
       {/* Instant Search */}
       <div className="mt-4">
-        <div className="flex items-center gap-2.5 rounded-full bg-[#F4F4F6] px-4 py-2.5">
-          <Search className="h-4 w-4 shrink-0 text-[#6B7280]" />
+        <div className="flex items-center gap-2.5 rounded-full bg-[#F4F4F6] px-4 py-2.5 dark:bg-[#141416]">
+          <Search className="h-4 w-4 shrink-0 text-[#6B7280] dark:text-[#9CA3AF]" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar recordatorios..."
-            className="w-full bg-transparent text-sm font-medium text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none"
+            className="w-full bg-transparent text-sm font-medium text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none dark:text-white dark:placeholder:text-[#9CA3AF]"
           />
         </div>
       </div>
@@ -174,8 +174,8 @@ export const TimelineView: React.FC = () => {
               onClick={() => setFilter(f.id)}
               className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
                 active
-                  ? 'border border-[#0A0A0A] bg-white text-[#0A0A0A]'
-                  : 'border border-transparent bg-[#F4F4F6] text-[#6B7280] hover:text-[#0A0A0A]'
+                  ? 'border border-[#0A0A0A] bg-white text-[#0A0A0A] dark:border-[#CCFF00] dark:bg-[#CCFF00] dark:text-[#0A0A0A]'
+                  : 'border border-transparent bg-[#F4F4F6] text-[#6B7280] hover:text-[#0A0A0A] dark:bg-[#141416] dark:text-[#9CA3AF] dark:hover:text-white'
               }`}
             >
               {f.label}
@@ -186,14 +186,14 @@ export const TimelineView: React.FC = () => {
 
       {/* Section Title */}
       <div className="mt-5 mb-3 flex items-center justify-between">
-        <h2 className="text-[22px] font-extrabold tracking-[-0.03em] text-[#0A0A0A]">
+        <h2 className="text-[22px] font-extrabold tracking-[-0.03em] text-[#0A0A0A] dark:text-white">
           {filter === 'archived'
             ? 'Archivados'
             : filter === 'today'
               ? 'Tu día de hoy'
               : 'Tus recordatorios'}
         </h2>
-        <span className="text-xs font-semibold text-[#6B7280]">
+        <span className="text-xs font-semibold text-[#6B7280] dark:text-[#9CA3AF]">
           {filteredReminders.length} {filteredReminders.length === 1 ? 'nota' : 'notas'}
         </span>
       </div>
@@ -219,15 +219,15 @@ export const TimelineView: React.FC = () => {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              className="mt-6 flex flex-col items-center justify-center rounded-[24px] bg-[#F4F4F6] px-6 py-10 text-center"
+              className="mt-6 flex flex-col items-center justify-center rounded-[24px] bg-[#F4F4F6] px-6 py-10 text-center dark:bg-[#141416]"
             >
-              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0A0A0A] shadow-sm">
+              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0A0A0A] shadow-sm dark:bg-[#222226] dark:text-[#CCFF00]">
                 <Sparkles className="h-5 w-5" />
               </div>
-              <p className="text-sm font-bold text-[#0A0A0A]">
+              <p className="text-sm font-bold text-[#0A0A0A] dark:text-white">
                 {filter === 'archived' ? 'No hay notas archivadas' : 'Todo al día'}
               </p>
-              <p className="mt-1 text-xs text-[#6B7280]">
+              <p className="mt-1 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
                 {filter === 'archived'
                   ? 'Desliza una tarjeta a la izquierda para archivarla.'
                   : 'Toca el botón + para crear un nuevo recordatorio.'}
@@ -239,7 +239,7 @@ export const TimelineView: React.FC = () => {
 
       {/* Floating Action Button */}
       <div className="pointer-events-none absolute inset-x-0 bottom-24 z-20 flex items-center justify-end gap-2.5 px-5">
-        <span className="rounded-full bg-white/90 px-3 py-1.5 text-right text-[11px] font-bold leading-tight text-[#0A0A0A] shadow-sm backdrop-blur-sm">
+        <span className="rounded-full bg-white/95 px-3 py-1.5 text-right text-[11px] font-bold leading-tight text-[#0A0A0A] shadow-sm dark:bg-[#141416] dark:text-white dark:ring-1 dark:ring-white/10">
           Agregar nota o
           <br />
           recordatorio
@@ -310,7 +310,9 @@ export const TimelineView: React.FC = () => {
       >
         <form onSubmit={handleCreate} className="flex flex-col gap-3.5">
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-[#6B7280]">Título</label>
+            <label className="mb-1.5 block text-xs font-bold text-[#6B7280] dark:text-[#9CA3AF]">
+              Título
+            </label>
             <input
               type="text"
               required
@@ -318,20 +320,20 @@ export const TimelineView: React.FC = () => {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Ej. Reunión con Eber"
-              className="w-full rounded-[16px] bg-[#F4F4F6] px-4 py-3 text-sm font-semibold text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+              className="w-full rounded-[16px] bg-[#F4F4F6] px-4 py-3 text-sm font-semibold text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A] dark:bg-[#1E1E22] dark:text-white dark:placeholder:text-[#9CA3AF] dark:focus:ring-[#CCFF00]"
             />
           </div>
 
           <div className="flex flex-col gap-3">
             <div className="w-full">
-              <label className="mb-1.5 block text-xs font-bold text-[#6B7280]">
+              <label className="mb-1.5 block text-xs font-bold text-[#6B7280] dark:text-[#9CA3AF]">
                 Hora (opcional)
               </label>
               <input
                 type="time"
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
-                className="h-[46px] w-full min-w-0 appearance-none rounded-[16px] bg-[#F4F4F6] px-4 text-sm font-semibold text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+                className="h-[46px] w-full min-w-0 appearance-none rounded-[16px] bg-[#F4F4F6] px-4 text-sm font-semibold text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A] dark:bg-[#1E1E22] dark:text-white dark:focus:ring-[#CCFF00] dark:[color-scheme:dark]"
               />
             </div>
 
@@ -341,8 +343,8 @@ export const TimelineView: React.FC = () => {
               onClick={() => setIsUrgent((v) => !v)}
               className={`flex h-[44px] w-full items-center justify-center rounded-full px-4 text-xs font-bold transition-colors ${
                 isUrgent
-                  ? 'bg-[#0A0A0A] text-[#CCFF00]'
-                  : 'bg-[#F4F4F6] text-[#6B7280]'
+                  ? 'bg-[#0A0A0A] text-[#CCFF00] dark:bg-[#CCFF00] dark:text-[#0A0A0A]'
+                  : 'bg-[#F4F4F6] text-[#6B7280] dark:bg-[#1E1E22] dark:text-[#9CA3AF]'
               }`}
             >
               {isUrgent ? 'Prioridad: Urgente' : 'Marcar como Urgente'}
@@ -350,7 +352,7 @@ export const TimelineView: React.FC = () => {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-[#6B7280]">
+            <label className="mb-1.5 block text-xs font-bold text-[#6B7280] dark:text-[#9CA3AF]">
               Descripción breve (opcional)
             </label>
             <textarea
@@ -358,22 +360,26 @@ export const TimelineView: React.FC = () => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Notas o detalles..."
-              className="w-full resize-none rounded-[16px] bg-[#F4F4F6] px-4 py-3 text-sm font-medium text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+              className="w-full resize-none rounded-[16px] bg-[#F4F4F6] px-4 py-3 text-sm font-medium text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A] dark:bg-[#1E1E22] dark:text-white dark:placeholder:text-[#9CA3AF] dark:focus:ring-[#CCFF00]"
             />
           </div>
 
-          <div className="flex items-center justify-between rounded-[16px] bg-[#F4F4F6] px-4 py-2.5">
-            <span className="text-xs font-bold text-[#0A0A0A]">Mostrar en filtro "Hoy"</span>
+          <div className="flex items-center justify-between rounded-[16px] bg-[#F4F4F6] px-4 py-2.5 dark:bg-[#1E1E22]">
+            <span className="text-xs font-bold text-[#0A0A0A] dark:text-white">
+              Mostrar en filtro "Hoy"
+            </span>
             <button
               type="button"
               onClick={() => setIsToday((v) => !v)}
               className={`h-6 w-11 rounded-full p-0.5 transition-colors ${
-                isToday ? 'bg-[#0A0A0A]' : 'bg-[#D1D5DB]'
+                isToday ? 'bg-[#0A0A0A] dark:bg-[#CCFF00]' : 'bg-[#D1D5DB] dark:bg-white/20'
               }`}
             >
               <div
                 className={`h-5 w-5 rounded-full transition-transform ${
-                  isToday ? 'translate-x-5 bg-[#CCFF00]' : 'translate-x-0 bg-white'
+                  isToday
+                    ? 'translate-x-5 bg-[#CCFF00] dark:bg-[#0A0A0A]'
+                    : 'translate-x-0 bg-white'
                 }`}
               />
             </button>

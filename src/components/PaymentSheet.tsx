@@ -77,7 +77,7 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
   return (
     <BottomSheet open={open} onClose={onClose} title={`Abonar a ${clientName}`}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <div className="rounded-[20px] bg-[#0A0A0A] px-5 py-4 text-center">
+        <div className="rounded-[20px] bg-[#0A0A0A] px-5 py-4 text-center dark:bg-black dark:ring-1 dark:ring-white/10">
           <p className="text-xs font-semibold text-white/60">
             Saldo pendiente: {formatMoney(maxAmount, currency)}
           </p>
@@ -110,7 +110,7 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
                 type="button"
                 whileTap={{ scale: 0.95 }}
                 onClick={() => validateAndSet(String(suggested))}
-                className="rounded-full bg-[#F4F4F6] px-3.5 py-1.5 text-xs font-bold text-[#0A0A0A]"
+                className="rounded-full bg-[#F4F4F6] px-3.5 py-1.5 text-xs font-bold text-[#0A0A0A] dark:bg-[#1E1E22] dark:text-white"
               >
                 {ratio === 1 ? 'Todo' : `${ratio * 100}%`} ({formatMoney(suggested, currency)})
               </motion.button>
@@ -126,7 +126,7 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
               type="button"
               whileTap={{ scale: 0.93 }}
               onClick={() => handleKeyPress(key)}
-              className="flex h-12 items-center justify-center rounded-[16px] bg-[#F4F4F6] text-lg font-bold text-[#0A0A0A] transition-colors active:bg-[#E5E7EB]"
+              className="flex h-12 items-center justify-center rounded-[16px] bg-[#F4F4F6] text-lg font-bold text-[#0A0A0A] transition-colors active:bg-[#E5E7EB] dark:bg-[#1E1E22] dark:text-white dark:active:bg-[#2A2A30]"
             >
               {key === 'back' ? <Delete className="h-5 w-5" /> : key}
             </motion.button>
