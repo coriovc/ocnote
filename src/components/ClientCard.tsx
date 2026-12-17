@@ -86,7 +86,7 @@ export const ClientCard: React.FC<ClientCardProps> = ({
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
-      className="overflow-hidden rounded-[24px] border border-black/[0.07] bg-white shadow-[0_2px_10px_rgba(10,10,10,0.03)]"
+      className="overflow-hidden rounded-[24px] border border-black/[0.07] bg-white shadow-[0_2px_10px_rgba(10,10,10,0.03)] dark:border-white/[0.08] dark:bg-[#141416]"
     >
       {/* Collapsed / Header */}
       <button
@@ -95,7 +95,7 @@ export const ClientCard: React.FC<ClientCardProps> = ({
         className="flex w-full items-center justify-between gap-3 p-4 text-left"
       >
         <div className="flex min-w-0 items-center gap-3">
-          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F4F4F6] text-sm font-extrabold text-[#0A0A0A]">
+          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F4F4F6] text-sm font-extrabold text-[#0A0A0A] dark:bg-[#222226] dark:text-white">
             {client.avatar ? (
               <img
                 src={client.avatar}
@@ -106,16 +106,16 @@ export const ClientCard: React.FC<ClientCardProps> = ({
               initials || 'CL'
             )}
             <span
-              className={`absolute right-0 bottom-0 h-3 w-3 rounded-full border-2 border-white ${
+              className={`absolute right-0 bottom-0 h-3 w-3 rounded-full border-2 border-white dark:border-[#141416] ${
                 pending > 0 ? 'bg-[#CCFF00]' : 'bg-emerald-500'
               }`}
             />
           </div>
           <div className="min-w-0">
-            <h3 className="truncate text-[16px] font-extrabold tracking-[-0.02em] text-[#0A0A0A]">
+            <h3 className="truncate text-[16px] font-extrabold tracking-[-0.02em] text-[#0A0A0A] dark:text-white">
               {client.name}
             </h3>
-            <p className="text-xs font-semibold text-[#6B7280]">
+            <p className="text-xs font-semibold text-[#6B7280] dark:text-[#9CA3AF]">
               {pending > 0
                 ? `Pendiente: ${formatMoney(pending, currency)}`
                 : `Al día (${formatMoney(0, currency)})`}
@@ -126,7 +126,7 @@ export const ClientCard: React.FC<ClientCardProps> = ({
         <motion.div
           animate={{ rotate: expanded ? 180 : 0 }}
           transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4F4F6] text-[#0A0A0A]"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4F4F6] text-[#0A0A0A] dark:bg-[#222226] dark:text-white"
         >
           <ChevronDown className="h-4 w-4" />
         </motion.div>
@@ -143,7 +143,7 @@ export const ClientCard: React.FC<ClientCardProps> = ({
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="border-t border-black/[0.05] px-4 pt-3 pb-4">
+            <div className="border-t border-black/[0.05] px-4 pt-3 pb-4 dark:border-white/[0.06]">
               {/* Jobs List */}
               {client.jobs.length > 0 ? (
                 <ul className="flex flex-col gap-2">
@@ -155,24 +155,28 @@ export const ClientCard: React.FC<ClientCardProps> = ({
                       <div className="flex min-w-0 items-center gap-2">
                         <span
                           className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                            job.paid ? 'bg-emerald-500' : 'bg-[#0A0A0A]'
+                            job.paid ? 'bg-emerald-500' : 'bg-[#0A0A0A] dark:bg-[#CCFF00]'
                           }`}
                         />
                         <span
                           className={`truncate font-medium ${
-                            job.paid ? 'text-[#6B7280] line-through' : 'text-[#0A0A0A]'
+                            job.paid
+                              ? 'text-[#6B7280] line-through'
+                              : 'text-[#0A0A0A] dark:text-white'
                           }`}
                         >
                           {job.description}
                         </span>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
-                        <span className="text-[11px] text-[#6B7280]">
+                        <span className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
                           {formatShortDate(job.date)}
                         </span>
                         <span
                           className={`font-bold ${
-                            job.paid ? 'text-[#6B7280] line-through' : 'text-[#0A0A0A]'
+                            job.paid
+                              ? 'text-[#6B7280] line-through'
+                              : 'text-[#0A0A0A] dark:text-white'
                           }`}
                         >
                           {formatMoney(job.amount, currency)}
@@ -182,7 +186,9 @@ export const ClientCard: React.FC<ClientCardProps> = ({
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs text-[#6B7280]">Sin trabajos registrados aún.</p>
+                <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                  Sin trabajos registrados aún.
+                </p>
               )}
 
               {/* Inline Add Job & Photo */}
@@ -192,7 +198,7 @@ export const ClientCard: React.FC<ClientCardProps> = ({
                     <button
                       type="button"
                       onClick={() => setAddingJob(true)}
-                      className="inline-flex items-center gap-1 rounded-full bg-[#F4F4F6] px-3 py-1.5 text-[11px] font-bold text-[#0A0A0A] transition-colors hover:bg-[#E5E7EB]"
+                      className="inline-flex items-center gap-1 rounded-full bg-[#F4F4F6] px-3 py-1.5 text-[11px] font-bold text-[#0A0A0A] transition-colors hover:bg-[#E5E7EB] dark:bg-[#222226] dark:text-white"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       Agregar trabajo
@@ -200,7 +206,7 @@ export const ClientCard: React.FC<ClientCardProps> = ({
                     <button
                       type="button"
                       onClick={() => onEditClient(client)}
-                      className="inline-flex items-center gap-1 rounded-full bg-[#F4F4F6] px-3 py-1.5 text-[11px] font-bold text-[#0A0A0A] transition-colors hover:bg-[#E5E7EB]"
+                      className="inline-flex items-center gap-1 rounded-full bg-[#F4F4F6] px-3 py-1.5 text-[11px] font-bold text-[#0A0A0A] transition-colors hover:bg-[#E5E7EB] dark:bg-[#222226] dark:text-white"
                     >
                       <Pencil className="h-3 w-3" />
                       Editar
@@ -208,7 +214,7 @@ export const ClientCard: React.FC<ClientCardProps> = ({
                     <button
                       type="button"
                       onClick={() => avatarInputRef.current?.click()}
-                      className="inline-flex items-center gap-1 rounded-full bg-[#F4F4F6] px-3 py-1.5 text-[11px] font-bold text-[#0A0A0A] transition-colors hover:bg-[#E5E7EB]"
+                      className="inline-flex items-center gap-1 rounded-full bg-[#F4F4F6] px-3 py-1.5 text-[11px] font-bold text-[#0A0A0A] transition-colors hover:bg-[#E5E7EB] dark:bg-[#222226] dark:text-white"
                     >
                       <Camera className="h-3.5 w-3.5" />
                       {client.avatar ? 'Cambiar foto' : 'Foto'}
@@ -345,7 +351,7 @@ export const ClientCard: React.FC<ClientCardProps> = ({
                   className={`flex items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-extrabold transition-colors disabled:opacity-40 ${
                     confirmCollect
                       ? 'bg-emerald-600 text-white'
-                      : 'bg-[#0A0A0A] text-white'
+                      : 'bg-[#0A0A0A] text-white dark:bg-[#222226] dark:text-white'
                   }`}
                 >
                   {confirmCollect ? (

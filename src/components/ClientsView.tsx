@@ -64,7 +64,7 @@ export const ClientsView: React.FC = () => {
     <div className="flex min-h-full flex-col px-5 pt-2 pb-28">
       {/* Header */}
       <header className="pt-2">
-        <h1 className="text-[28px] font-extrabold tracking-[-0.03em] text-[#0A0A0A]">
+        <h1 className="text-[28px] font-extrabold tracking-[-0.03em] text-[#0A0A0A] dark:text-white">
           Clientes y Deudas
         </h1>
       </header>
@@ -72,7 +72,7 @@ export const ClientsView: React.FC = () => {
       {/* Global Summary Card */}
       <motion.div
         layout
-        className="mt-4 rounded-[24px] bg-[#0A0A0A] p-5 text-white shadow-[0_12px_28px_rgba(10,10,10,0.12)]"
+        className="mt-4 rounded-[24px] bg-[#0A0A0A] p-5 text-white shadow-[0_12px_28px_rgba(10,10,10,0.12)] dark:bg-[#141416] dark:ring-1 dark:ring-white/10"
       >
         <p className="text-xs font-semibold text-white/75">Total Pendiente:</p>
         <div className="mt-1">
@@ -86,14 +86,14 @@ export const ClientsView: React.FC = () => {
 
       {/* Toolbar: Search + New Client */}
       <div className="mt-4 flex items-center gap-2.5">
-        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-[#F4F4F6] px-3.5 py-2.5">
-          <Search className="h-4 w-4 shrink-0 text-[#6B7280]" />
+        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-[#F4F4F6] px-3.5 py-2.5 dark:bg-[#141416]">
+          <Search className="h-4 w-4 shrink-0 text-[#6B7280] dark:text-[#9CA3AF]" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar"
-            className="w-full bg-transparent text-xs font-semibold text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none"
+            className="w-full bg-transparent text-xs font-semibold text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none dark:text-white dark:placeholder:text-[#9CA3AF]"
           />
         </div>
         <motion.button
@@ -225,7 +225,7 @@ export const ClientsView: React.FC = () => {
             </div>
 
             <div className="min-w-0 flex-1">
-              <label className="mb-1.5 block text-xs font-bold text-[#6B7280]">
+              <label className="mb-1.5 block text-xs font-bold text-[#6B7280] dark:text-[#9CA3AF]">
                 Nombre del cliente
               </label>
               <input
@@ -235,13 +235,13 @@ export const ClientsView: React.FC = () => {
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
                 placeholder="Ej. Laura Méndez"
-                className="w-full rounded-[16px] bg-[#F4F4F6] px-4 py-3 text-sm font-semibold text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+                className="w-full rounded-[16px] bg-[#F4F4F6] px-4 py-3 text-sm font-semibold text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A] dark:bg-[#1E1E22] dark:text-white dark:placeholder:text-[#9CA3AF] dark:focus:ring-[#CCFF00]"
               />
             </div>
           </div>
 
-          <div className="rounded-[20px] bg-[#F4F4F6] p-3.5">
-            <p className="mb-2.5 text-xs font-bold text-[#0A0A0A]">
+          <div className="rounded-[20px] bg-[#F4F4F6] p-3.5 dark:bg-[#1E1E22]">
+            <p className="mb-2.5 text-xs font-bold text-[#0A0A0A] dark:text-white">
               Primer trabajo / deuda (opcional)
             </p>
             <div className="flex flex-col gap-2.5">
@@ -250,7 +250,7 @@ export const ClientsView: React.FC = () => {
                 value={jobDesc}
                 onChange={(e) => setJobDesc(e.target.value)}
                 placeholder="Descripción (ej. Diseño Web)"
-                className="w-full rounded-[14px] bg-white px-3.5 py-2.5 text-sm font-medium text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none"
+                className="w-full rounded-[14px] bg-white px-3.5 py-2.5 text-sm font-medium text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none dark:bg-[#141416] dark:text-white dark:placeholder:text-[#9CA3AF]"
               />
               <input
                 type="number"
@@ -259,7 +259,7 @@ export const ClientsView: React.FC = () => {
                 value={jobAmount}
                 onChange={(e) => setJobAmount(e.target.value)}
                 placeholder={`Monto (${state.profile.currency})`}
-                className="w-full rounded-[14px] bg-white px-3.5 py-2.5 text-sm font-bold text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none"
+                className="w-full rounded-[14px] bg-white px-3.5 py-2.5 text-sm font-bold text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none dark:bg-[#141416] dark:text-white dark:placeholder:text-[#9CA3AF]"
               />
             </div>
           </div>
@@ -341,7 +341,7 @@ export const ClientsView: React.FC = () => {
             </div>
 
             <div className="min-w-0 flex-1">
-              <label className="mb-1.5 block text-xs font-bold text-[#6B7280]">
+              <label className="mb-1.5 block text-xs font-bold text-[#6B7280] dark:text-[#9CA3AF]">
                 Nombre del cliente
               </label>
               <input
@@ -351,7 +351,7 @@ export const ClientsView: React.FC = () => {
                 value={editName}
                 onChange={(e) => setEditName(e.target.value)}
                 placeholder="Nombre del cliente"
-                className="w-full rounded-[16px] bg-[#F4F4F6] px-4 py-3 text-sm font-semibold text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+                className="w-full rounded-[16px] bg-[#F4F4F6] px-4 py-3 text-sm font-semibold text-[#0A0A0A] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A] dark:bg-[#1E1E22] dark:text-white dark:placeholder:text-[#9CA3AF] dark:focus:ring-[#CCFF00]"
               />
             </div>
           </div>
