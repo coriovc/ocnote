@@ -19,7 +19,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onChange }) => 
     <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
       <nav
         aria-label="Navegación principal"
-        className="pointer-events-auto flex w-full items-center justify-between gap-1 rounded-full bg-white/95 p-1.5 shadow-[0_12px_36px_rgba(10,10,10,0.12)] ring-1 ring-black/5 backdrop-blur-md"
+        className="pointer-events-auto flex w-full items-center justify-between gap-1 rounded-full bg-white p-1.5 shadow-[0_12px_36px_rgba(10,10,10,0.12)] ring-1 ring-black/5"
       >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -35,7 +35,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onChange }) => 
               {isActive && (
                 <motion.div
                   layoutId="activeNavPill"
-                  transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                  transition={{ type: 'spring', stiffness: 520, damping: 36 }}
                   className="absolute inset-0 rounded-full bg-[#CCFF00]"
                 />
               )}

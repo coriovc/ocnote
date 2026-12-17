@@ -83,10 +83,9 @@ export const ClientCard: React.FC<ClientCardProps> = ({
 
   return (
     <motion.div
-      layout
-      initial={{ opacity: 0, y: 8 }}
+      initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+      transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
       className="overflow-hidden rounded-[24px] border border-black/[0.07] bg-white shadow-[0_2px_10px_rgba(10,10,10,0.03)]"
     >
       {/* Collapsed / Header */}
@@ -141,7 +140,7 @@ export const ClientCard: React.FC<ClientCardProps> = ({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
             <div className="border-t border-black/[0.05] px-4 pt-3 pb-4">
