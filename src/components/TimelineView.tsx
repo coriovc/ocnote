@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Plus, Search, Sparkles, Undo2 } from 'lucide-react';
+import { CheckCircle2, Plus, Search, Sparkles, Undo2 } from 'lucide-react';
 import { useFlow } from '../context/FlowContext';
 import type { TimelineFilter } from '../types/flow';
 import { SwipeableCard } from './SwipeableCard';
@@ -41,10 +41,13 @@ export const TimelineView: React.FC = () => {
   const [description, setDescription] = useState('');
   const [isUrgent, setIsUrgent] = useState(false);
   const [isToday, setIsToday] = useState(true);
+  const [addedToast, setAddedToast] = useState<string | null>(null);
+  const addedTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     return () => {
       if (undoTimerRef.current) window.clearTimeout(undoTimerRef.current);
+      if (addedTimerRef.current) window.clearTimeout(addedTimerRef.current);
     };
   }, []);
 
@@ -90,8 +93,9 @@ export const TimelineView: React.FC = () => {
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) return;
+    const createdTitle = title.trim();
     addReminder({
-      title: title.trim(),
+      title: createdTitle,
       time: formatTime24To12(time),
       description: description.trim() || undefined,
       priority: isUrgent ? 'Urgente' : undefined,
@@ -103,6 +107,11 @@ export const TimelineView: React.FC = () => {
     setIsUrgent(false);
     setIsToday(true);
     setIsSheetOpen(false);
+    setAddedToast(createdTitle);
+    if (addedTimerRef.current) window.clearTimeout(addedTimerRef.current);
+    addedTimerRef.current = window.setTimeout(() => {
+      setAddedToast(null);
+    }, 2600);
   };
 
   const userName = state.profile.name.trim() || 'Victor';
@@ -246,6 +255,24 @@ export const TimelineView: React.FC = () => {
           <Plus className="h-6 w-6 stroke-[2.5]" />
         </motion.button>
       </div>
+
+      {/* Added Toast (Top) */}
+      <AnimatePresence>
+        {addedToast && (
+          <motion.div
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute inset-x-0 top-3 z-40 flex justify-center px-5"
+          >
+            <div className="flex max-w-[360px] items-center gap-2 rounded-full bg-[#0A0A0A] px-4 py-2.5 text-xs font-bold text-white shadow-lg">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#CCFF00]" />
+              <span className="truncate">Nota agregada: {addedToast}</span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Undo Toast */}
       <AnimatePresence>
