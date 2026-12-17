@@ -103,6 +103,12 @@ export const FlowProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     stateRef.current = state;
+    const isDark = state.profile.theme === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', isDark ? '#0A0A0A' : '#FFFFFF');
+    }
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {

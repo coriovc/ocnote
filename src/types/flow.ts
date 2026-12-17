@@ -44,6 +44,7 @@ export interface UserProfile {
   avatar?: string;
   pin?: string;
   pinEnabled?: boolean;
+  theme?: 'light' | 'dark';
 }
 
 export type SyncStatus = 'synced' | 'syncing' | 'offline' | 'error';

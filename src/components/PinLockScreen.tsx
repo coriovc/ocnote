@@ -66,7 +66,7 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({ onUnlock }) => {
     >
       {/* Top Identity */}
       <div className="flex flex-col items-center text-center">
-        <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-[#CCFF00] text-xl font-extrabold text-[#0A0A0A] ring-4 ring-[#F4F4F6]">
+        <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-[#CCFF00] text-xl font-extrabold text-[#0A0A0A] ring-4 ring-[#F4F4F6] dark:ring-[#1C1C20]">
           {state.profile.avatar ? (
             <img
               src={state.profile.avatar}
@@ -78,15 +78,15 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({ onUnlock }) => {
           )}
         </div>
 
-        <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#F4F4F6] px-3 py-1 text-[11px] font-bold text-[#0A0A0A]">
+        <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#F4F4F6] px-3 py-1 text-[11px] font-bold text-[#0A0A0A] dark:bg-[#1C1C20] dark:text-white">
           <Lock className="h-3 w-3" />
           Ocnote
         </div>
 
-        <h1 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] text-[#0A0A0A]">
+        <h1 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] text-[#0A0A0A] dark:text-white">
           Ingresa tu PIN
         </h1>
-        <p className="mt-1 text-xs font-medium text-[#6B7280]">
+        <p className="mt-1 text-xs font-medium text-[#6B7280] dark:text-[#9CA3AF]">
           {errorShake
             ? 'PIN incorrecto, intenta de nuevo'
             : expectedPin === '1234'
@@ -111,8 +111,8 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({ onUnlock }) => {
                   errorShake
                     ? 'border-rose-500 bg-rose-500'
                     : filled
-                      ? 'border-[#0A0A0A] bg-[#CCFF00]'
-                      : 'border-[#D1D5DB] bg-transparent'
+                      ? 'border-[#0A0A0A] bg-[#CCFF00] dark:border-[#CCFF00]'
+                      : 'border-[#D1D5DB] bg-transparent dark:border-white/25'
                 }`}
               />
             );
@@ -134,7 +134,7 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({ onUnlock }) => {
                 whileTap={{ scale: 0.9 }}
                 onClick={handleBackspace}
                 aria-label="Borrar dígito"
-                className="flex h-16 items-center justify-center rounded-full bg-[#F4F4F6] text-[#0A0A0A] active:bg-[#E5E7EB]"
+                className="flex h-16 items-center justify-center rounded-full bg-[#F4F4F6] text-[#0A0A0A] active:bg-[#E5E7EB] dark:bg-[#161618] dark:text-white dark:active:bg-[#222226]"
               >
                 <Delete className="h-5 w-5" />
               </motion.button>
@@ -146,7 +146,7 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({ onUnlock }) => {
               type="button"
               whileTap={{ scale: 0.9 }}
               onClick={() => handleDigit(key)}
-              className="flex h-16 items-center justify-center rounded-full bg-[#F4F4F6] text-2xl font-bold text-[#0A0A0A] transition-colors active:bg-[#CCFF00]"
+              className="flex h-16 items-center justify-center rounded-full bg-[#F4F4F6] text-2xl font-bold text-[#0A0A0A] transition-colors active:bg-[#CCFF00] dark:bg-[#161618] dark:text-white dark:active:bg-[#CCFF00] dark:active:text-[#0A0A0A]"
             >
               {key}
             </motion.button>

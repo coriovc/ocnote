@@ -90,8 +90,8 @@ export const SwipeableCard: React.FC<SwipeableCardProps> = ({
         whileTap={isArchivedView ? undefined : { scale: 0.985 }}
         className={`relative z-10 flex select-none items-start gap-3.5 rounded-[24px] border p-4 transition-colors ${
           reminder.completed
-            ? 'border-transparent bg-[#F4F4F6]'
-            : 'border-black/[0.07] bg-white shadow-[0_2px_10px_rgba(10,10,10,0.03)]'
+            ? 'border-transparent bg-[#F4F4F6] dark:bg-[#141416]'
+            : 'border-black/[0.07] bg-white shadow-[0_2px_10px_rgba(10,10,10,0.03)] dark:border-white/[0.08] dark:bg-[#141416]'
         }`}
       >
         <motion.button
@@ -101,8 +101,8 @@ export const SwipeableCard: React.FC<SwipeableCardProps> = ({
           aria-label={reminder.completed ? 'Marcar como pendiente' : 'Marcar como completado'}
           className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors ${
             reminder.completed
-              ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white'
-              : 'border-[#D1D5DB] bg-white hover:border-[#0A0A0A]'
+              ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white dark:border-[#CCFF00] dark:bg-[#CCFF00] dark:text-[#0A0A0A]'
+              : 'border-[#D1D5DB] bg-white hover:border-[#0A0A0A] dark:border-white/25 dark:bg-transparent dark:hover:border-[#CCFF00]'
           }`}
         >
           {reminder.completed && <Check className="h-3.5 w-3.5 stroke-[2.8]" />}
@@ -112,26 +112,31 @@ export const SwipeableCard: React.FC<SwipeableCardProps> = ({
           <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
             <p
               className={`text-[15px] font-bold leading-snug tracking-[-0.015em] ${
-                reminder.completed ? 'text-[#6B7280] line-through' : 'text-[#0A0A0A]'
+                reminder.completed
+                  ? 'text-[#6B7280] line-through dark:text-[#6B7280]'
+                  : 'text-[#0A0A0A] dark:text-white'
               }`}
             >
               {reminder.title}
               {reminder.time ? (
-                <span className="font-semibold text-[#0A0A0A]/80"> — {reminder.time}</span>
+                <span className="font-semibold text-[#0A0A0A]/80 dark:text-white/75">
+                  {' '}
+                  — {reminder.time}
+                </span>
               ) : null}
             </p>
           </div>
 
           {reminder.priority === 'Urgente' && (
             <div className="mt-1.5">
-              <span className="inline-flex items-center rounded-full bg-[#F4F4F6] px-2.5 py-0.5 text-[11px] font-bold text-[#0A0A0A]">
+              <span className="inline-flex items-center rounded-full bg-[#F4F4F6] px-2.5 py-0.5 text-[11px] font-bold text-[#0A0A0A] dark:bg-[#CCFF00]/15 dark:text-[#CCFF00]">
                 Urgente
               </span>
             </div>
           )}
 
           {reminder.description && (
-            <p className="mt-1.5 text-[13px] leading-relaxed text-[#6B7280]">
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#6B7280] dark:text-[#9CA3AF]">
               {reminder.description}
             </p>
           )}

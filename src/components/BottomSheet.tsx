@@ -29,7 +29,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({ open, onClose, title, 
             exit={{ opacity: 0 }}
             transition={{ duration: 0.14 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/45"
+            className="fixed inset-0 bg-black/45 dark:bg-black/70"
           />
           <motion.div
             initial={{ y: '100%' }}
@@ -44,11 +44,11 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({ open, onClose, title, 
                 onClose();
               }
             }}
-            className="relative z-10 w-full max-w-[430px] rounded-t-[28px] bg-white px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-[28px]"
+            className="relative z-10 w-full max-w-[430px] rounded-t-[28px] bg-white px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl dark:bg-[#141416] dark:ring-1 dark:ring-white/10 sm:rounded-[28px]"
           >
-            <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-[#E5E7EB]" />
+            <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-[#E5E7EB] dark:bg-white/20" />
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-xl font-extrabold tracking-[-0.03em] text-[#0A0A0A]">
+              <h3 className="text-xl font-extrabold tracking-[-0.03em] text-[#0A0A0A] dark:text-white">
                 {title}
               </h3>
               <motion.button
@@ -56,7 +56,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({ open, onClose, title, 
                 whileTap={{ scale: 0.92 }}
                 onClick={onClose}
                 aria-label="Cerrar"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F4F6] text-[#0A0A0A]"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F4F6] text-[#0A0A0A] dark:bg-[#222226] dark:text-white"
               >
                 <X className="h-4 w-4" />
               </motion.button>

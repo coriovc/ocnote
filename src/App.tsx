@@ -14,8 +14,8 @@ const FlowShell: React.FC = () => {
   const [unlocked, setUnlocked] = useState<boolean>(() => !(state.profile.pinEnabled ?? true));
 
   return (
-    <div className="flex min-h-dvh w-full items-center justify-center bg-white sm:bg-[#F4F4F6] sm:py-6">
-      <div className="relative flex h-dvh w-full max-w-[430px] flex-col overflow-hidden bg-white safe-pt sm:h-[844px] sm:max-h-[calc(100dvh-3rem)] sm:rounded-[38px] sm:shadow-[0_24px_60px_rgba(10,10,10,0.12)] sm:ring-1 sm:ring-black/[0.06]">
+    <div className="flex min-h-dvh w-full items-center justify-center bg-white dark:bg-[#0A0A0A] sm:bg-[#F4F4F6] sm:dark:bg-black sm:py-6">
+      <div className="relative flex h-dvh w-full max-w-[430px] flex-col overflow-hidden bg-white dark:bg-[#0A0A0A] safe-pt sm:h-[844px] sm:max-h-[calc(100dvh-3rem)] sm:rounded-[38px] sm:shadow-[0_24px_60px_rgba(10,10,10,0.12)] sm:dark:shadow-[0_24px_60px_rgba(0,0,0,0.7)] sm:ring-1 sm:ring-black/[0.06] sm:dark:ring-white/[0.08]">
         {!unlocked ? (
           <PinLockScreen onUnlock={() => setUnlocked(true)} />
         ) : (

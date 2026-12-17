@@ -19,7 +19,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onChange }) => 
     <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
       <nav
         aria-label="Navegación principal"
-        className="pointer-events-auto flex w-full items-center justify-between gap-1 rounded-full bg-white p-1.5 shadow-[0_12px_36px_rgba(10,10,10,0.12)] ring-1 ring-black/5"
+        className="pointer-events-auto flex w-full items-center justify-between gap-1 rounded-full bg-white p-1.5 shadow-[0_12px_36px_rgba(10,10,10,0.12)] ring-1 ring-black/5 dark:bg-[#141416] dark:shadow-[0_12px_36px_rgba(0,0,0,0.65)] dark:ring-white/10"
       >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -41,12 +41,14 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onChange }) => 
               )}
               <Icon
                 className={`relative z-10 h-5 w-5 transition-colors ${
-                  isActive ? 'text-[#0A0A0A]' : 'text-[#6B7280]'
+                  isActive ? 'text-[#0A0A0A]' : 'text-[#6B7280] dark:text-[#9CA3AF]'
                 }`}
               />
               <span
                 className={`relative z-10 text-[11px] tracking-tight transition-colors ${
-                  isActive ? 'font-bold text-[#0A0A0A]' : 'font-medium text-[#6B7280]'
+                  isActive
+                    ? 'font-bold text-[#0A0A0A]'
+                    : 'font-medium text-[#6B7280] dark:text-[#9CA3AF]'
                 }`}
               >
                 {item.label}
