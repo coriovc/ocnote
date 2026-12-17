@@ -35,23 +35,34 @@ const FlowShell: React.FC = () => {
           <>
             <main className="relative flex-1 overflow-hidden">
               <div
-                className={
-                  activeTab === 'timeline' ? 'h-full' : 'hidden'
-                }
+                aria-hidden={activeTab !== 'timeline'}
+                className={`absolute inset-0 h-full transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+                  activeTab === 'timeline'
+                    ? 'z-10 translate-x-0 opacity-100'
+                    : 'pointer-events-none z-0 -translate-x-2 opacity-0'
+                }`}
               >
                 <TimelineView />
               </div>
               <div
-                className={
-                  activeTab === 'clients' ? 'h-full overflow-y-auto no-scrollbar' : 'hidden'
-                }
+                aria-hidden={activeTab !== 'clients'}
+                className={`absolute inset-0 h-full overflow-y-auto no-scrollbar transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+                  activeTab === 'clients'
+                    ? 'z-10 translate-x-0 opacity-100'
+                    : activeTab === 'timeline'
+                      ? 'pointer-events-none z-0 translate-x-2 opacity-0'
+                      : 'pointer-events-none z-0 -translate-x-2 opacity-0'
+                }`}
               >
                 <ClientsView />
               </div>
               <div
-                className={
-                  activeTab === 'settings' ? 'h-full overflow-y-auto no-scrollbar' : 'hidden'
-                }
+                aria-hidden={activeTab !== 'settings'}
+                className={`absolute inset-0 h-full overflow-y-auto no-scrollbar transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+                  activeTab === 'settings'
+                    ? 'z-10 translate-x-0 opacity-100'
+                    : 'pointer-events-none z-0 translate-x-2 opacity-0'
+                }`}
               >
                 <SettingsView onLock={() => setUnlocked(false)} />
               </div>
