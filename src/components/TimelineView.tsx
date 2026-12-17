@@ -295,8 +295,8 @@ export const TimelineView: React.FC = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
+          <div className="flex flex-col gap-3">
+            <div className="w-full">
               <label className="mb-1.5 block text-xs font-bold text-[#6B7280]">
                 Hora (opcional)
               </label>
@@ -304,24 +304,22 @@ export const TimelineView: React.FC = () => {
                 type="time"
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
-                className="h-[44px] w-full rounded-[16px] bg-[#F4F4F6] px-4 text-sm font-semibold text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+                className="h-[46px] w-full min-w-0 appearance-none rounded-[16px] bg-[#F4F4F6] px-4 text-sm font-semibold text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
               />
             </div>
 
-            <div className="flex flex-col justify-end">
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.97 }}
-                onClick={() => setIsUrgent((v) => !v)}
-                className={`flex h-[44px] items-center justify-center rounded-full px-4 text-xs font-bold transition-colors ${
-                  isUrgent
-                    ? 'bg-[#0A0A0A] text-[#CCFF00]'
-                    : 'bg-[#F4F4F6] text-[#6B7280]'
-                }`}
-              >
-                {isUrgent ? 'Prioridad: Urgente' : 'Marcar Urgente'}
-              </motion.button>
-            </div>
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.97 }}
+              onClick={() => setIsUrgent((v) => !v)}
+              className={`flex h-[44px] w-full items-center justify-center rounded-full px-4 text-xs font-bold transition-colors ${
+                isUrgent
+                  ? 'bg-[#0A0A0A] text-[#CCFF00]'
+                  : 'bg-[#F4F4F6] text-[#6B7280]'
+              }`}
+            >
+              {isUrgent ? 'Prioridad: Urgente' : 'Marcar como Urgente'}
+            </motion.button>
           </div>
 
           <div>
