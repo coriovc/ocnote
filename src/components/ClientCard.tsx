@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Camera, CheckCircle2, ChevronDown, History, Pencil, Plus, X } from 'lucide-react';
+import { Camera, CheckCircle2, ChevronDown, History, Pencil, Plus, Trash2, X } from 'lucide-react';
 import type { Client } from '../types/flow';
 import { formatMoney, getClientPending } from '../context/FlowContext';
 import { resizeImageToDataUrl } from '../utils/image';
@@ -12,6 +12,7 @@ interface ClientCardProps {
   onOpenPayment: (client: Client) => void;
   onCollectAll: (clientId: string) => void;
   onAddJob: (clientId: string, description: string, amount: number) => void;
+  onDeleteJob: (clientId: string, jobId: string) => void;
   onUpdateAvatar: (clientId: string, avatar?: string) => void;
   onEditClient: (client: Client) => void;
 }
@@ -34,6 +35,7 @@ export const ClientCard: React.FC<ClientCardProps> = ({
   onOpenPayment,
   onCollectAll,
   onAddJob,
+  onDeleteJob,
   onUpdateAvatar,
   onEditClient,
 }) => {
@@ -42,6 +44,7 @@ export const ClientCard: React.FC<ClientCardProps> = ({
   const [showHistory, setShowHistory] = useState(false);
   const [addingJob, setAddingJob] = useState(false);
   const [confirmCollect, setConfirmCollect] = useState(false);
+  const [confirmDeleteJobId, setConfirmDeleteJobId] = useState<string | null>(null);
 
   const [jobDesc, setJobDesc] = useState('');
   const [jobAmount, setJobAmount] = useState('');
@@ -53,6 +56,12 @@ export const ClientCard: React.FC<ClientCardProps> = ({
     const t = window.setTimeout(() => setConfirmCollect(false), 3000);
     return () => window.clearTimeout(t);
   }, [confirmCollect]);
+
+  useEffect(() => {
+    if (!confirmDeleteJobId) return;
+    const t = window.setTimeout(() => setConfirmDeleteJobId(null), 2600);
+    return () => window.clearTimeout(t);
+  }, [confirmDeleteJobId]);
 
   const initials = client.name
     .split(' ')
@@ -181,6 +190,29 @@ export const ClientCard: React.FC<ClientCardProps> = ({
                         >
                           {formatMoney(job.amount, currency)}
                         </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (confirmDeleteJobId === job.id) {
+                              onDeleteJob(client.id, job.id);
+                              setConfirmDeleteJobId(null);
+                            } else {
+                              setConfirmDeleteJobId(job.id);
+                            }
+                          }}
+                          aria-label={
+                            confirmDeleteJobId === job.id
+                              ? 'Confirmar eliminar trabajo'
+                              : 'Eliminar trabajo'
+                          }
+                          className={`flex h-6 w-6 items-center justify-center rounded-full transition-colors ${
+                            confirmDeleteJobId === job.id
+                              ? 'bg-rose-600 text-white'
+                              : 'text-[#9CA3AF] hover:bg-[#F4F4F6] hover:text-rose-600 dark:hover:bg-[#222226]'
+                          }`}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
                       </div>
                     </li>
                   ))}

@@ -18,6 +18,7 @@ export const ClientsView: React.FC = () => {
     updateClientAvatar,
     deleteClient,
     addJobToClient,
+    deleteJobFromClient,
     registerPayment,
     collectFullDebt,
   } = useFlow();
@@ -120,6 +121,7 @@ export const ClientsView: React.FC = () => {
                 onOpenPayment={(c) => setPaymentClient(c)}
                 onCollectAll={collectFullDebt}
                 onAddJob={addJobToClient}
+                onDeleteJob={deleteJobFromClient}
                 onUpdateAvatar={updateClientAvatar}
                 onEditClient={(c) => {
                   setEditingClient(c);

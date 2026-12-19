@@ -42,6 +42,7 @@ interface FlowContextValue {
   updateClientAvatar: (clientId: string, avatar?: string) => void;
   deleteClient: (clientId: string) => void;
   addJobToClient: (clientId: string, description: string, amount: number) => void;
+  deleteJobFromClient: (clientId: string, jobId: string) => void;
   registerPayment: (clientId: string, amount: number) => void;
   collectFullDebt: (clientId: string) => void;
   updateProfile: (profile: Partial<UserProfile>) => void;
@@ -371,6 +372,23 @@ export const FlowProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }));
   };
 
+  const deleteJobFromClient = (clientId: string, jobId: string) => {
+    commitState((prev) => ({
+      ...prev,
+      clients: prev.clients.map((c) => {
+        if (c.id !== clientId) return c;
+        const remainingJobs = c.jobs.filter((j) => j.id !== jobId);
+        const totalJobs = remainingJobs.reduce((sum, j) => sum + j.amount, 0);
+        const totalPayments = c.payments.reduce((sum, p) => sum + p.amount, 0);
+        const nextPending = Math.max(0, Number((totalJobs - totalPayments).toFixed(2)));
+        return {
+          ...c,
+          jobs: nextPending === 0 ? remainingJobs.map((j) => ({ ...j, paid: true })) : remainingJobs,
+        };
+      }),
+    }));
+  };
+
   const registerPayment = (clientId: string, amount: number) => {
     if (amount <= 0) return;
     const now = new Date().toISOString();
@@ -472,6 +490,7 @@ export const FlowProvider: React.FC<{ children: React.ReactNode }> = ({ children
         updateClientAvatar,
         deleteClient,
         addJobToClient,
+        deleteJobFromClient,
         registerPayment,
         collectFullDebt,
         updateProfile,
